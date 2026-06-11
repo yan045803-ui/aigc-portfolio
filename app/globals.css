@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ededed;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+.border-glow-card {
+  --edge-proximity: 0;
+  --cursor-angle: 45deg;
+  --border-radius: 28px;
+  --glow-padding: 36px;
+
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  overflow: visible;
+  border-radius: var(--border-radius);
+  background: var(--card-bg, #120f17);
+}
+
+.border-glow-card::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  opacity: calc(var(--edge-proximity, 0) / 100);
+  background: conic-gradient(
+    from calc(var(--cursor-angle, 45deg) - 70deg),
+    transparent 0deg,
+    var(--glow-color-30, rgb(103 232 249 / 0.3)) 35deg,
+    var(--glow-color, rgb(103 232 249)) 70deg,
+    var(--glow-color-30, rgb(103 232 249 / 0.3)) 105deg,
+    transparent 140deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 160ms ease;
+}
+
+.border-glow-card > .edge-light {
+  display: none;
+}
+
+.border-glow-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--card-bg, #120f17);
+}.opening-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 28% 18%, rgb(103 232 249 / 0.22), transparent 34%),
+    radial-gradient(circle at 72% 62%, rgb(167 139 250 / 0.2), transparent 38%),
+    #020006;
+  transform-origin: top;
+  will-change: transform;
+}
+
+.hero-title-line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-title-line > span {
+  display: block;
+  transform-origin: bottom;
+  will-change: transform, opacity, filter;
+}
+
+.motion-section {
+  position: relative;
+}
+
+.motion-title {
+  transform-origin: left bottom;
+  will-change: transform, opacity, clip-path;
+}
+
+.motion-card {
+  will-change: transform, opacity;
+}
+
+.reveal-media {
+  position: relative;
+  overflow: hidden;
+  clip-path: inset(0 0 0 0);
+  will-change: clip-path, transform, opacity;
+}
+
+.reveal-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    rgb(103 232 249 / 0.65),
+    rgb(167 139 250 / 0.7),
+    rgb(244 114 182 / 0.58)
+  );
+  transform: translateX(-105%);
+  will-change: transform;
+}
+
+.parallax-media img,
+.hero-card-float-one,
+.hero-card-float-two,
+.hero-card-float-three {
+  will-change: transform;
+}
+
+.hero-card-float-one,
+.hero-card-float-two,
+.hero-card-float-three {
+  transform-style: preserve-3d;
+}
+
+@keyframes premiumFloatOne {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-5deg);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes premiumFloatTwo {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(0, 22px, 0) rotate(1deg);
+  }
+}
+
+@keyframes premiumFloatThree {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(3deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(5deg);
+  }
+}
+
+.hero-card-float-one {
+  animation: premiumFloatOne 8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.hero-card-float-two {
+  animation: premiumFloatTwo 9.5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.hero-card-float-three {
+  animation: premiumFloatThree 10.5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .opening-mask {
+    display: none;
+  }
+
+  .hero-title-line,
+  .hero-title-line > span,
+  .motion-title,
+  .motion-card,
+  .reveal-media,
+  .reveal-media::after,
+  .parallax-media img,
+  .hero-card-float-one,
+  .hero-card-float-two,
+  .hero-card-float-three {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+}
